@@ -32,5 +32,35 @@ MULTISAMPLING_TEMPERATURE = 0.7
 CONFIDENCE_BINS = 10
 ECE_N_BINS = 10
 
+# Best global multilingual similarity-mapper configuration selected in the
+# 21 April 2026 cross-validation sweep (minimum MAE-sum).
+SIMILARITY_MAPPER_CONFIG = {
+    "model_name": "intfloat/multilingual-e5-large-instruct",
+    "k": 7,
+    "temperature": 0.03,
+    "mask_letters": True,
+    "mask_choices": False,
+    "use_instruction": True,
+    "certainty_instruction": (
+        "Represent the sentence based only on the degree of certainty or "
+        "uncertainty expressed, ignoring the topic or subject matter entirely."
+    ),
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: ",
+    "allow_discrete_fallback": False,
+    "log_topk_matches": False,
+    "two_head": False,
+    "k_mean": 7,
+    "k_std": 7,
+    "temperature_mean": 0.03,
+    "temperature_std": 0.03,
+    "aggregation_mean": "weighted_mean",
+    "aggregation_std": "weighted_mean",
+    "mean_calibration_slope": 1.0,
+    "mean_calibration_intercept": 0.0,
+    "std_calibration_slope": 1.0,
+    "std_calibration_intercept": 0.0,
+}
+
 # Default output location. Generated outputs are ignored by Git.
 RESULTS_DIR = "results/"
