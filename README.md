@@ -42,6 +42,8 @@ For a full run, increase `--n_eval_per_lang` and set an explicit output director
 
 The main runner downloads `annotation_details.csv` from the Hugging Face dataset. Its item IDs identify annotated examples for exclusion and its expressions provide hedge-mapper targets; ICL examples are reconstructed by joining those IDs to GlobalMMLU rows.
 
+The hedge-expression distribution channels use the similarity-mapper configuration defined in `config.py` as `SIMILARITY_MAPPER_CONFIG`.
+
 The code is configured for `terrales02/multilingual_uncertainty`. Evaluation is run on `CohereLabs/Global-MMLU-Lite`.
 
 ## Separate inference and evaluation
