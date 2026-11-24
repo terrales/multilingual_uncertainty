@@ -37,7 +37,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from config import ECE_N_BINS, LANGUAGES, MODELS, RESULTS_DIR
+from config import ECE_N_BINS, LANGUAGES, MODELS, RESULTS_DIR, SIMILARITY_MAPPER_CONFIG
 from data.loader import format_mcq, load_globalmmlu
 from elicitation.logits import elicit_logit_mcq, elicit_logit_mcq_batch
 from elicitation.multisampling import elicit_multisampling, elicit_multisampling_batch
@@ -290,11 +290,10 @@ def _build_hedge_similarity_mapper(verbose=False, log_topk_matches=False):
     try:
         mapper = SimilarityMapper(
             SimilarityMapperConfig(
-                mask_letters=True,
-                mask_choices=False,
-                allow_discrete_fallback=False,
-                log_topk_matches=bool(log_topk_matches),
-            )
+                 **{
+                    **SIMILARITY_MAPPER_CONFIG,
+                    "log_topk_matches": bool(log_topk_matches),
+                }
         )
         mapper.fit(rows)
         if verbose:
