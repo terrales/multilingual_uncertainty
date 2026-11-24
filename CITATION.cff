@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Internal, Verbalised, and Perceived Confidence in Multilingual LLMs"
+message: "Please cite the associated paper and this software repository."
+type: software
+authors:
+  - family-names: "Terranova"
+    given-names: "Alessandra"
+  - family-names: "Birch"
+    given-names: "Alexandra"
+  - family-names: "Ross"
+    given-names: "Björn"
+version: 0.1.0
+date-released: 2026-11-24
+repository-code: "https://github.com/terrales/multilingual_uncertainty"
