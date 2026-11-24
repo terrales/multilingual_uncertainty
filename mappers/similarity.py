@@ -172,7 +172,7 @@ def row_to_targets(
 class SimilarityMapperConfig:
     model_name: str = "intfloat/multilingual-e5-large-instruct"
     k: int = 7
-    temperature: float = 0.08
+    temperature: float = 0.03
     mask_letters: bool = True
     mask_choices: bool = False
     use_instruction: bool = True
